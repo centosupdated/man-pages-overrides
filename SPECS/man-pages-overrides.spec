@@ -1,7 +1,7 @@
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
 Version: 7.0.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 Group: Documentation
@@ -47,5 +47,8 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 7.0.0-2
+- Mass rebuild 2013-12-27
+
 * Thu Oct 18 2012 Peter Schiffer <pschiffe@redhat.com> 7.0.0-1
 - initial package for RHEL-7.0
