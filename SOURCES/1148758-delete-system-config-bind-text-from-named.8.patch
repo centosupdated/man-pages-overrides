@@ -1,0 +1,29 @@
+From 9e4859f14099c6eb0654e7d29fd121b42f76d3e9 Mon Sep 17 00:00:00 2001
+From: Jan Chaloupka <jchaloup@redhat.com>
+Date: Mon, 13 Oct 2014 14:49:56 +0200
+Subject: [PATCH] delete system-config-bind text from named.8
+
+---
+ bind/man8/named.8 | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/bind/man8/named.8 b/bind/man8/named.8
+index 3eb165a..a09be2b 100644
+--- a/bind/man8/named.8
++++ b/bind/man8/named.8
+@@ -315,12 +315,6 @@ The SDB modules for LDAP, PostGreSQL, DirDB and SQLite are compiled into named-s
+ See the documentation for the various SDB modules in /usr/share/doc/bind-sdb-*/ .
+ .br
+ .PP
+-\fBRed Hat system-config-bind:\fR
+-.PP
+-Red Hat provides the system-config-bind GUI to configure named.conf and zone
+-database files. Run the "system-config-bind" command and access the manual
+-by selecting the Help menu.
+-.PP
+ .RE
+ .SH "SEE ALSO"
+ .PP
+-- 
+1.9.3
+
