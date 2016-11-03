@@ -30,10 +30,10 @@ diff --git a/man-pages/man7/charsets.7 b/man-pages/man7/charsets.7
 index 05ff56c..45fd5ad 100644
 --- a/man-pages/man7/charsets.7
 +++ b/man-pages/man7/charsets.7
-@@ -37,6 +37,8 @@ A complete list of charsets used in an officially supported locale in glibc
- KOI8-{R,U}, GB2312, GB18030, GBK, BIG5, BIG5-HKSCS and TIS-620 (in no
- particular order.)
- (Romanian may be switching to ISO-8859-16.)
+@@ -29,6 +29,8 @@ ASCII, GB 2312, ISO 8859, JIS, KOI8-R, KS, and Unicode.
+ The primary emphasis is on character sets that were actually used by
+ locale character sets, not the myriad others that could be found in data
+ from other systems.
 +.LP
 +The recommended encoding in all settings and locales is UTF-8.
  .SS ASCII

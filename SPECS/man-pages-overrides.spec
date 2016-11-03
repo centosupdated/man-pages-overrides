@@ -2,8 +2,8 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 7.2.4
-Release: 1%{?dist}
+Version: 7.3.2
+Release: 2%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 Group: Documentation
@@ -12,30 +12,41 @@ Source: man-pages-overrides-%{version}.tar.xz
 
 Patch0: 1073718-mpo-7.1.0-open.2.patch
 Patch1: 1086994-mpo-7.1.0-proc.5.patch
-Patch2: 1040023-mpo-7.1.0-vsftpd.conf.5.patch
+Patch2: 1112307-mpo-7.3.0-cciss.4.patch
 Patch3: 1021967-mpo-7.1.0-socat.1.patch
 Patch4: 1131853-mpo-7.1.0-proc.5-proc-fs-not-empty.patch
-Patch5: 1146259-mpo-7.1.0-xinetd.8.patch
-Patch6: 1104994-mpo-7.1.0-vsfptd.conf.5-missing-isolate-options.patch
+Patch5: 1181670-mpo-7.3.0-libpaf-dsc.3-libpaf-ebb.3.patch
+Patch6: 1255283-mpo-7.3.0-captest.8.patch
 Patch7: 1129235-mpo-7.1.0-flock.2.patch
-Patch8: 1164846-mpo-7.2.1-fix-dump-utmp-name-in-dump-utmp.8.patch
-Patch9: 948599-mpo-7.1.0-edac-ctl.patch
+# aarch64 specific patch
+Patch8: 1361588-recv-for-aarch64.patch
+Patch9: 1263575-mpo-7.3.1-libpng.3-png.5.patch
 Patch10: 1109291-mpo-7.1.0-mailx.1.patch
 Patch11: 1109294-mpo-7.1.0-mailx.1.environment-variables.patch
 Patch12: 1131939-mpo-7.1.0-charsets.7-nl_langinfo.3.patch
 Patch13: 1131859-mpo-7.1.0-host.conf.5.patch
-Patch15: 964302-mpo-7.1.0-pam_krb5.8.patch
-Patch16: 1140589-mpo-7.1.0-wget.1.patch
+Patch14: 1269549-mpo-7.3.0-socket.7.patch
+Patch15: 1274949-mpo-7.3.0-userhelper.8.patch
+Patch16: 1278492-mpo-7.3.1-recv.2.patch
 # aarch64 specific patch
 Patch17: 1095371-clone-and-open-for-aarch64.patch
 Patch18: 1197850-mpo-7.2.0-backport-thread-safety-information.patch
 Patch19: 1120294-madvise.2-MADV_REMOVE-supports-more-filesystems.patch
 Patch20: 1147718-resolv.conf.5-add-missing-no-tld-query.patch
-Patch21: 948487-mc.1-fixing-typos.patch
+Patch21: 1289915-mpo-7.3.0-nsswitch.conf.5.patch
 Patch22: 1064756-mpo-7.1.2-netstat.8.patch
 Patch23: 1141874-mpo-7.2.0-mgetty-fix-typos-in-mgetty-s-man-pages.patch
-Patch24: 1155977-mpo-7.2-stunnel.8.patch
+Patch24: 1297898-mpo-7.3.0-prctl.2.patch
 Patch25: 1222720-mpo-7.2.0-rtld-audit.7.patch
+Patch26: 1312875-mpo-7.3.0-tcp.7.patch
+Patch27: 1315605-mpo-7.3.1-recv.2-cmsg.3.patch
+Patch28: 1330661-mpo-7.3.1-clone.2-fork.2.patch
+Patch30: 1337039-mpo-7.3.0-setfacl.1.patch
+Patch31: 1263629-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
+Patch32: 1263632-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
+Patch33: 1263635-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
+Patch34: 1263637-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
+Patch35: 1360898-mpo-7.3.2-prctl.2-capabilities.7.patch
 
 %description
 A collection of manual ("man") pages to complement other packages or update
@@ -47,17 +58,19 @@ installed.
 
 %build
 %ifarch aarch64
-    deprecated_pages="access alarm bdflush chmod chown creat dup2 epoll_create epoll_wait eventfd fork futimesat getdents getpgrp inotify_init lchown link mkdir mknod pause pipe poll readlink recv rename rmdir select send signalfd symlink sysctl time umount unlink uselib ustat utime utimes vfork wait4"
+    deprecated_pages="access alarm bdflush chmod chown creat dup2 epoll_create epoll_wait eventfd fork futimesat getdents getpgrp inotify_init lchown link mkdir mknod pause pipe poll readlink rename rmdir select send signalfd symlink sysctl time umount unlink uselib ustat utime utimes vfork wait4"
     cd man-pages/man2
     for page in $deprecated_pages; do
         cp deprecated.2 $page.2
     done
     mv ____clone.2 clone.2
     mv ____open.2 open.2
+    mv ____recv.2 recv.2
 %else
     rm man-pages/man2/deprecated.2
     rm man-pages/man2/____clone.2
     rm man-pages/man2/____open.2
+    rm man-pages/man2/____recv.2
 %endif
 
 
@@ -90,6 +103,92 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Thu Sep 22 2016 Nikola Forró <nforro@redhat.com> - 7.3.2-2
+- open.2: revert documenting O_TMPFILE option
+  related: #1330740
+
+* Wed Aug 03 2016 Nikola Forró <nforro@redhat.com> - 7.3.2-1
+- Upload new tarball
+  related: #1343004
+- prctl.2, capabilities.7: document ambient capabilities
+  resolves: #1360898
+
+* Thu Jul 28 2016 Nikola Forró <nforro@redhat.com> - 7.3.1-1
+- Upload new tarball
+  related: #1343004
+- remove bug fixed in original component: #1240948 (psacct)
+- recv.2: add deprecation note about recv() syscall on aarch64
+  resolves: #1361588
+- libpng.3: fix invalid RFC URL
+  related: #1263575
+- recv.2: change description of flags argument also on aarch64
+  related: #1278492
+- localedef.1: add missing --old-style option
+  related: #1301661
+- recv.2: fix type of cmsg_len member of cmsghdr structure also on aarch64
+  related: #1315605
+- clone.2: document ERESTARTNOINTR error code also on aarch64
+  related: #1330661
+- open.2: document O_TMPFILE option also on aarch64
+  related: #1330740
+
+* Fri Jun 24 2016 Nikola Forró <nforro@redhat.com> - 7.3.0-1
+- Upload new tarball
+  resolves: #1343004
+- remove bug fixed in original component: #1147538 (xinetd)
+- remove bug fixed in original component: #1147550 (vsftpd)
+- remove bug fixed in original component: #1147551 (vsftpd)
+- remove bug fixed in original component: #1147552 (pam_krb5)
+- remove bug fixed in original component: #1147572 (wget)
+- remove bug fixed in original component: #1155006 (mc)
+- remove bug fixed in original component: #1218284 (stunnel)
+- remove bug fixed in original component: #1147564 (edac-utils)
+- __fpurge.3: add missing man page
+  resolves: #1267657
+- cciss.4: replace man page content with notice about driver removal
+  resolves: #1112307
+- libpaf-dsc.3, libpaf-ebb.3: fix formatting and examples
+  resolves: #1181670
+- captest.8: describe --init-grp option
+  resolves: #1255283
+- png.5: fix invalid RFC URL
+  resolves: #1263575
+- socket.7: document SO_REUSEPORT option
+  resolves: #1269549
+- userhelper.8: fix up exit status description and consistency
+  resolves: #1274949
+- recv.2: change description of flags argument to apply also to recvfrom and recvmsg
+  resolves: #1278492
+- nsswitch.conf.5: add list of files being read when "files" service is used
+  resolves: #1289915
+- prctl.2: add description of Intel MPX calls
+  resolves: #1297898
+- iconv.1, locale.1, localedef.1, repertoiremap.5, iconvconfig.8: add new man pages
+- charmap.5, locale.5, charsets.7, locale.7: sync with upstream
+  resolves: #1301661
+- tcp.7: document TCP_USER_TIMEOUT
+  resolves: #1312875
+- recv.2, cmsg.3: fix type of cmsg_len member of cmsghdr structure
+  resolves: #1315605
+- clone.2, fork.2: document ERESTARTNOINTR error code
+  resolves: #1330661
+- open.2: document O_TMPFILE option
+  resolves: #1330740
+- setfacl.1: document the meaning of '-' in perms
+  resolves: #1337039
+- cp.1, install.1, mkdir.1, mkfifo.1, mknod.1: update security context options
+  to reflect coreutils change
+  resolves: #1263629
+- cp.1, install.1, mkdir.1, mkfifo.1, mknod.1: update security context options
+  to reflect coreutils change
+  resolves: #1263632
+- cp.1, install.1, mkdir.1, mkfifo.1, mknod.1: update security context options
+  to reflect coreutils change
+  resolves: #1263635
+- cp.1, install.1, mkdir.1, mkfifo.1, mknod.1: update security context options
+  to reflect coreutils change
+  resolves: #1263637
+
 * Fri Sep 25 2015 jchaloup <jchaloup@redhat.com> - 7.2.4-1
 - New patch for fpurge with MT introduced since the first evaluation
 - Remove mkfifoat.3 man page
