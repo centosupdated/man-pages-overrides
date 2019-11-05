@@ -2,15 +2,20 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 8.0.0
-Release: 1%{?dist}
+Version: 8.1.0.0
+Release: 2%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 Group: Documentation
 # there is no public download location for this package
 Source: man-pages-overrides-%{version}.tar.xz
 
+Patch0: 1706882-mpo-8.1.0.0-rpc.3.patch
+
 BuildArch: noarch
+
+# make sure man-pages-overrides is installed with man-pages
+Supplements: man-pages
 
 %description
 A collection of manual ("man") pages to complement other packages or update
@@ -54,5 +59,14 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Wed Jun 19 2019 Nikola Forró <nforro@redhat.com> - 8.1.0.0-2
+- Mark this package as man-pages supplement
+  related: #1706882
+
+* Wed May 29 2019 Nikola Forró <nforro@redhat.com> - 8.1.0.0-1
+- Upload new tarball
+- rpc.3: indicate that <rpc/rpc.h> is provided by libtirpc-devel, not glibc
+  resolves: #1706882
+
 * Thu Jul 26 2018 Nikola Forró <nforro@redhat.com> - 8.0.0-1
 - Initial package for RHEL 8.0
