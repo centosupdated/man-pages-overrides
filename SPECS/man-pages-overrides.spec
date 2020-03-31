@@ -2,7 +2,7 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 7.7.3
+Version: 7.8.1
 Release: 1%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
@@ -26,6 +26,7 @@ Patch11: 1316009-mpo-7.4.0-mcstransd.8.patch
 Patch12: 1131939-mpo-7.1.0-charsets.7-nl_langinfo.3.patch
 Patch13: 1131859-mpo-7.1.0-host.conf.5.patch
 Patch14: 1269549-mpo-7.3.0-socket.7.patch
+Patch15: 1705157-mpo-7.8.0-core.5.patch
 Patch16: 1278492-mpo-7.3.1-recv.2.patch
 # aarch64 specific patch
 Patch17: 1095371-clone-and-open-for-aarch64.patch
@@ -41,7 +42,7 @@ Patch26: 1312875-mpo-7.3.0-tcp.7.patch
 Patch27: 1315605-mpo-7.3.1-recv.2-cmsg.3.patch
 Patch28: 1330661-mpo-7.3.1-clone.2-fork.2.patch
 Patch29: 1411979-mpo-7.4.0-memparse.1.patch
-Patch30: 1430271-mpo-7.5.0-cups-browsed.8.patch
+Patch30: 1595662-mpo-7.8.0-mmap.2.patch
 Patch31: 1263629-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
 Patch32: 1263632-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
 Patch33: 1263635-mpo-7.3.0-cp.1-install.1-mkdir.1-mkfifo.1-mknod.1.patch
@@ -56,10 +57,13 @@ Patch42: 1577265-mpo-7.6.0-host.conf.5.patch
 Patch43: 1437003-mpo-7.5.1-aide.1-aide.conf.5.patch
 Patch44: 1422950-mpo-7.5.2-recvmmsg.2-sendmmsg.2.patch
 Patch45: 1495572-mpo-7.6.0-mount.cifs.8.patch
+Patch46: 1589421-mpo-7.8.0-iperf3.1.patch
+Patch47: 1733904-mpo-7.8.0-paperconf.1-papersize.5.patch
 Patch48: 1598288-mpo-7.6.2-resolv.conf.5.patch
 Patch49: 1607318-mpo-7.6.2-proc.5.patch
 Patch50: 1642394-mpo-7.7.0-execve.2.patch
 Patch51: 1662503-mpo-7.7.0-resolv.conf.5.patch
+Patch52: 1730803-mpo-7.8.0-resolv.conf.5.patch
 
 %description
 A collection of manual ("man") pages to complement other packages or update
@@ -118,6 +122,28 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Tue Aug 27 2019 Nikola Forró <nforro@redhat.com> - 7.8.1-1
+- Upload new tarball
+  related: #1739400
+- remove bug fixed in original component: #1738573 (adcli)
+
+* Fri Aug 09 2019 Nikola Forró <nforro@redhat.com> - 7.8.0-1
+- Upload new tarball
+  resolves: #1739400
+- remove bug fixed in original component: #1508018 (cups-filters)
+- core.5: RLIMIT_CORE is not enforced when piping core dump to a program
+  resolves: #1705157
+- mmap.2: fix EINVAL conditions
+  resolves: #1595662
+- resolv.conf.5: update information about search list
+  resolves: #1730803
+- adcli.8: extend description of adcli update --add-samba-data
+  resolves: #1665794
+- iperf3.1: remove unsupported options
+  resolves: #1589421
+- paperconf.1, papersize.5: fix grammar mistakes
+  resolves: #1733904
+
 * Wed Mar 27 2019 Nikola Forró <nforro@redhat.com> - 7.7.3-1
 - Upload new tarball
   related: #1669129
