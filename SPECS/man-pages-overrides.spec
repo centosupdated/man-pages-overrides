@@ -2,8 +2,8 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 8.1.0.0
-Release: 2%{?dist}
+Version: 8.2.0.2
+Release: 1%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 Group: Documentation
@@ -11,6 +11,8 @@ Group: Documentation
 Source: man-pages-overrides-%{version}.tar.xz
 
 Patch0: 1706882-mpo-8.1.0.0-rpc.3.patch
+Patch1: 1673142-mpo-8.2.0.0-copy_file_range.2.patch
+Patch2: 1517305-mpo-8.2.0.1-jose-.1.patch
 
 BuildArch: noarch
 
@@ -59,6 +61,23 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Thu Dec 19 2019 Nikola Forró <nforro@redhat.com> - 8.2.0.2-1
+- Upload new tarball
+- kernel_lockdown.7: add missing .RE macro
+  related: #1781945
+
+* Wed Dec 18 2019 Nikola Forró <nforro@redhat.com> - 8.2.0.1-1
+- Upload new tarball
+- jose-*.1: fix typographical errors
+  resolves: #1517305
+
+* Fri Dec 13 2019 Nikola Forró <nforro@redhat.com> - 8.2.0.0-1
+- Upload new tarball
+- kernel_lockdown.7: add new manpage
+  resolves: #1781945
+- copy_file_range.2: update ERRORS
+  resolves: #1673142
+
 * Wed Jun 19 2019 Nikola Forró <nforro@redhat.com> - 8.1.0.0-2
 - Mark this package as man-pages supplement
   related: #1706882
