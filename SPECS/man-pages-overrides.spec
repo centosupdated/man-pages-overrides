@@ -2,7 +2,7 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 8.2.0.2
+Version: 8.3.0.0
 Release: 1%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
@@ -13,6 +13,8 @@ Source: man-pages-overrides-%{version}.tar.xz
 Patch0: 1706882-mpo-8.1.0.0-rpc.3.patch
 Patch1: 1673142-mpo-8.2.0.0-copy_file_range.2.patch
 Patch2: 1517305-mpo-8.2.0.1-jose-.1.patch
+Patch3: 1828296-mpo-8.3.0.0-xattr.7.patch
+Patch4: 1829031-mpo-8.3.0.0-execve.2.patch
 
 BuildArch: noarch
 
@@ -34,7 +36,7 @@ find -name "*.orig" -delete
 
 %install
 mkdir -p $RPM_BUILD_ROOT%{_mandir}/overrides
-mkdir -p $RPM_BUILD_ROOT%{_docdir}/%{name}-%{version}
+mkdir -p $RPM_BUILD_ROOT%{_docdir}/%{name}
 for i in *; do
     if [[ -d "$i" ]]; then
         for j in $(ls "$i"); do
@@ -49,18 +51,27 @@ for i in *; do
                    fi
                done
            else
-              mkdir -p "$RPM_BUILD_ROOT%{_docdir}/%{name}-%{version}/$i"
-              cp "$i/$j" "$RPM_BUILD_ROOT%{_docdir}/%{name}-%{version}/$i"
+              mkdir -p "$RPM_BUILD_ROOT%{_docdir}/%{name}/$i"
+              cp "$i/$j" "$RPM_BUILD_ROOT%{_docdir}/%{name}/$i"
            fi
         done
     fi
 done
 
 %files
-%doc %{_docdir}/%{name}-%{version}
+%doc %{_docdir}/%{name}
 %{_mandir}/overrides/
 
 %changelog
+* Thu Apr 30 2020 Nikola Forró <nforro@redhat.com> - 8.3.0.0-1
+- Upload new tarball
+- Use unversioned docdir
+  resolves: #1824824
+- xattr.7: add attr(1) as a relevant page to SEE ALSO
+  resolves: #1828296
+- execve.2: clarify signal sent to the process on late failure
+  resolves: #1829031
+
 * Thu Dec 19 2019 Nikola Forró <nforro@redhat.com> - 8.2.0.2-1
 - Upload new tarball
 - kernel_lockdown.7: add missing .RE macro
