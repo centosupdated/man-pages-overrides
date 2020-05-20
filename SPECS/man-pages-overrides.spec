@@ -2,7 +2,7 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 7.8.1
+Version: 7.9.0
 Release: 1%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
@@ -64,6 +64,7 @@ Patch49: 1607318-mpo-7.6.2-proc.5.patch
 Patch50: 1642394-mpo-7.7.0-execve.2.patch
 Patch51: 1662503-mpo-7.7.0-resolv.conf.5.patch
 Patch52: 1730803-mpo-7.8.0-resolv.conf.5.patch
+Patch53: 1624841-mpo-7.9.0-exports.5.patch
 
 %description
 A collection of manual ("man") pages to complement other packages or update
@@ -122,6 +123,11 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Mon Apr 20 2020 Nikola Forró <nforro@redhat.com> - 7.9.0-1
+- Upload new tarball
+- exports.5: warn about subdirectory exports
+  resolves: #1624841
+
 * Tue Aug 27 2019 Nikola Forró <nforro@redhat.com> - 7.8.1-1
 - Upload new tarball
   related: #1739400
