@@ -1,0 +1,24 @@
+From d9a5d2e1605eb3d379887b84109eece1c2f00656 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Nikola=20Forr=C3=B3?= <nforro@redhat.com>
+Date: Thu, 30 Apr 2020 17:09:41 +0200
+Subject: [PATCH 1/2] xattr.7: add attr(1) as a relevant page to SEE ALSO
+
+---
+ man-pages/man7/xattr.7 | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/man-pages/man7/xattr.7 b/man-pages/man7/xattr.7
+index fa67ab8..6022b0f 100644
+--- a/man-pages/man7/xattr.7
++++ b/man-pages/man7/xattr.7
+@@ -189,6 +189,7 @@ This page was formerly named
+ .BR getfattr (1),
+ .BR setfattr (1),
+ .BR getxattr (2),
++.BR attr (1),
+ .BR ioctl_iflags (2),
+ .BR listxattr (2),
+ .BR removexattr (2),
+-- 
+2.26.2
+
