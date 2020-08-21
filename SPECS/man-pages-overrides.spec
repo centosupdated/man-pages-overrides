@@ -3,7 +3,7 @@
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
 Version: 8.3.0.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 Group: Documentation
@@ -65,6 +65,10 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Thu Aug 20 2020 Nikola Forró <nforro@redhat.com> - 8.3.0.2-2
+- xattr.7: add attr(1) and selinux(8) as relevant pages to SEE ALSO
+  related: #1828296
+
 * Thu Jun 25 2020 Nikola Forró <nforro@redhat.com> - 8.3.0.2-1
 - Upload new tarball
 - sgdisk.8: fix typo
