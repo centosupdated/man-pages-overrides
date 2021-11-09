@@ -2,8 +2,8 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 8.3.0.2
-Release: 2%{?dist}
+Version: 8.5.0.1
+Release: 1%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 Group: Documentation
@@ -17,6 +17,9 @@ Patch3: 1828296-mpo-8.3.0.0-xattr.7.patch
 Patch4: 1829031-mpo-8.3.0.0-execve.2.patch
 Patch5: 1731058-mpo-8.3.0.1-radvd.8.patch
 Patch6: 1850065-mpo-8.3.0.2-sgdisk.8.patch
+Patch7: 1899552-mpo-8.5.0.0-statx.2.patch
+Patch8: 1928160-mpo-8.5.0.0-resolv.conf.5.patch
+Patch9: 1981853-mpo-8.5.0.1-tcp.7.patch
 
 BuildArch: noarch
 
@@ -65,6 +68,19 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Fri Jul 16 2021 Nikola Forró <nforro@redhat.com> - 8.5.0.1-1
+- Upload new tarball
+- tcp.7: remove tcp_tso_win_divisor option
+  resolves: #1981853
+
+* Fri Jul 09 2021 Nikola Forró <nforro@redhat.com> - 8.5.0.0-1
+- Upload new tarball
+- statx.2: add STATX_ATTR_DAX
+  resolves: #1899552
+- resolv.conf.5: update information about search list and
+  attempt to clarify domain/search interaction
+  resolves: #1928160
+
 * Thu Aug 20 2020 Nikola Forró <nforro@redhat.com> - 8.3.0.2-2
 - xattr.7: add attr(1) and selinux(8) as relevant pages to SEE ALSO
   related: #1828296
