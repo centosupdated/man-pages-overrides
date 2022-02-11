@@ -2,7 +2,7 @@
 
 Summary: Complementary and updated manual pages
 Name: man-pages-overrides
-Version: 8.5.0.1
+Version: 8.6.0.0
 Release: 1%{?dist}
 # license is the same as for the man-pages package
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
@@ -10,7 +10,6 @@ Group: Documentation
 # there is no public download location for this package
 Source: man-pages-overrides-%{version}.tar.xz
 
-Patch0: 1706882-mpo-8.1.0.0-rpc.3.patch
 Patch1: 1673142-mpo-8.2.0.0-copy_file_range.2.patch
 Patch2: 1517305-mpo-8.2.0.1-jose-.1.patch
 Patch3: 1828296-mpo-8.3.0.0-xattr.7.patch
@@ -68,6 +67,11 @@ done
 %{_mandir}/overrides/
 
 %changelog
+* Thu Feb 03 2022 Nikola Forró <nforro@redhat.com> - 8.6.0.0-1
+- Upload new tarball
+- rpc.3: remove the man page
+  resolves: #2042972
+
 * Fri Jul 16 2021 Nikola Forró <nforro@redhat.com> - 8.5.0.1-1
 - Upload new tarball
 - tcp.7: remove tcp_tso_win_divisor option
